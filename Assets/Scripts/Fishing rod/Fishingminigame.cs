@@ -1,41 +1,75 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class FishingMinigame : MonoBehaviour
 {
     [Header("UI")]
     public GameObject fishingUI;
+    public GameObject fishingWheelUI;
+
     public RectTransform fishingBar;
     public RectTransform greenZone;
     public RectTransform playerMarker;
+
+    public Slider progressSlider;
     public TextMeshProUGUI timerText;
+
+    [Header("Controllers")]
+    public FishingWheelController wheelController;
+    public PlayerController playerController;
 
     [Header("Fishing Float")]
     public FishingFloat fishingFloat;
 
     [Header("Game Settings")]
     public float gameTime = 10f;
-    public float fallSpeed = 80f;
 
-    // 空格每次上升距离
-    public float jumpForce = 12f;
+    [Header("Crank Settings")]
+    [Tooltip("曲柄每旋转一度，活动条移动多少 UI 像素")]
+    public float crankSensitivity = 2f;
 
-    [Header("Green Zone Random Position")]
-    [Tooltip("绿色区域随机位置的上下边界留白，单位为 UI 像素")]
+    [Tooltip("活动条自动漂移速度")]
+    public float markerDriftSpeed = 80f;
+
+    [Header("Green Zone Settings")]
+    [Tooltip("绿色区域最小宽度")]
+    public float minGreenZoneWidth = 40f;
+
+    [Tooltip("绿色区域最大宽度")]
+    public float maxGreenZoneWidth = 120f;
+
+    [Tooltip("绿色区域移动速度")]
+    public float greenZoneSpeed = 60f;
+
+    [Tooltip("边缘留白")]
     public float greenZoneEdgePadding = 5f;
+
+    [Header("Progress Settings")]
+    [Tooltip("处于绿色区域内时，每秒增加多少进度")]
+    public float progressIncreaseSpeed = 0.35f;
+
+    [Tooltip("离开绿色区域时，每秒减少多少进度")]
+    public float progressDecreaseSpeed = 0.2f;
 
     [Header("Fish Holding Manager")]
     public AfterFishHoldingManager afterFishHoldingManager;
 
     private float currentTime;
-    private float playerY;
+
+    private float markerX;
+    private float greenZoneX;
+
+    private float progress;
+
+    private float markerDirection = 1f;
+    private float greenZoneDirection = 1f;
 
     private static bool isPlaying = false;
 
     // 是否已经拿到鱼竿
     public bool canFish = false;
 
-    // 告诉其他脚本现在是不是正在玩小游戏
     public static bool IsPlaying
     {
         get { return isPlaying; }
@@ -43,182 +77,427 @@ public class FishingMinigame : MonoBehaviour
 
     void Start()
     {
-        if (fishingUI != null)
-        {
-            fishingUI.SetActive(false);
-        }
+        SetGameUI(false);
 
         isPlaying = false;
+
         canFish = false;
     }
 
     void Update()
     {
         if (!isPlaying)
+            return;
+
+        if (fishingBar == null ||
+            greenZone == null ||
+            playerMarker == null ||
+            wheelController == null)
         {
+            Debug.LogError(
+                "FishingMinigame：请检查 UI 和 WheelController 引用！"
+            );
+
+            CancelGame();
+
             return;
         }
 
+        // 倒计时
         currentTime -= Time.deltaTime;
 
         if (timerText != null)
         {
-            timerText.text = Mathf.Ceil(currentTime).ToString();
+            timerText.text =
+                Mathf.CeilToInt(currentTime).ToString();
         }
 
-        playerY -= fallSpeed * Time.deltaTime;
+        // 获取曲柄旋转输入
+        float crankDelta =
+            wheelController.ConsumeRotationDelta();
 
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            playerY += jumpForce;
-        }
+        // 更新活动条
+        UpdatePlayerMarker(crankDelta);
 
-        if (fishingBar == null || playerMarker == null)
+        // 更新绿色区域
+        UpdateGreenZone();
+
+        // 更新进度
+        UpdateProgress();
+
+        // 进度满了，立即成功
+        if (progress >= 1f)
         {
-            Debug.LogError(
-                "FishingMinigame：请设置 Fishing Bar 和 Player Marker！"
-            );
-            CancelGame();
+            FinishGame(true);
+
             return;
         }
 
-        float top = fishingBar.rect.height / 2f;
-        float bottom = -fishingBar.rect.height / 2f;
-
-        playerY = Mathf.Clamp(playerY, bottom, top);
-
-        playerMarker.anchoredPosition = new Vector2(
-            playerMarker.anchoredPosition.x,
-            playerY
-        );
-
+        // 时间结束，失败
         if (currentTime <= 0f)
         {
-            EndGame();
+            FinishGame(false);
         }
     }
 
-    // 每次开始小游戏时随机移动绿色区域
-    void RandomizeGreenZonePosition()
+    // =====================================================
+    // 随机生成绿色区域
+    // =====================================================
+
+    void RandomizeGreenZone()
     {
-        if (fishingBar == null || greenZone == null)
-        {
-            Debug.LogError(
-                "FishingMinigame：请设置 Fishing Bar 和 Green Zone！"
-            );
-            return;
-        }
+        float barWidth = fishingBar.rect.width;
 
-        float barHeight = fishingBar.rect.height;
-        float greenHeight = greenZone.rect.height;
-        float padding = Mathf.Max(0f, greenZoneEdgePadding);
-
-        float minY = -barHeight / 2f + greenHeight / 2f + padding;
-        float maxY = barHeight / 2f - greenHeight / 2f - padding;
-
-        if (minY > maxY)
-        {
-            minY = 0f;
-            maxY = 0f;
-
-            Debug.LogWarning(
-                "绿色区域过高，无法随机移动，请检查 UI 尺寸。"
-            );
-        }
-
-        float randomY = Random.Range(minY, maxY);
-
-        greenZone.anchoredPosition = new Vector2(
-            greenZone.anchoredPosition.x,
-            randomY
+        float padding = Mathf.Max(
+            0f,
+            greenZoneEdgePadding
         );
 
-        Debug.Log("本次绿色目标区域位置：" + randomY);
+        float availableWidth = Mathf.Max(
+            1f,
+            barWidth - padding * 2f
+        );
+
+        float minWidth = Mathf.Clamp(
+            minGreenZoneWidth,
+            1f,
+            availableWidth
+        );
+
+        float maxWidth = Mathf.Clamp(
+            maxGreenZoneWidth,
+            minWidth,
+            availableWidth
+        );
+
+        // 随机长度
+        float randomWidth = Random.Range(
+            minWidth,
+            maxWidth
+        );
+
+        greenZone.SetSizeWithCurrentAnchors(
+            RectTransform.Axis.Horizontal,
+            randomWidth
+        );
+
+        float halfWidth = randomWidth / 2f;
+
+        float minX =
+            fishingBar.rect.xMin +
+            halfWidth +
+            padding;
+
+        float maxX =
+            fishingBar.rect.xMax -
+            halfWidth -
+            padding;
+
+        // 随机位置
+        greenZoneX = Random.Range(
+            minX,
+            maxX
+        );
+
+        greenZone.anchoredPosition =
+            new Vector2(
+                greenZoneX,
+                greenZone.anchoredPosition.y
+            );
+
+        // 随机初始移动方向
+        greenZoneDirection =
+            Random.value > 0.5f ? 1f : -1f;
+
+        Debug.Log(
+            "绿色区域生成：位置 " +
+            greenZoneX +
+            "，宽度 " +
+            randomWidth
+        );
     }
 
+    // =====================================================
+    // 活动条移动
+    // =====================================================
+
+    void UpdatePlayerMarker(float crankDelta)
+    {
+        float barWidth = fishingBar.rect.width;
+
+        float markerHalfWidth =
+            playerMarker.rect.width / 2f;
+
+        float minX =
+            fishingBar.rect.xMin +
+            markerHalfWidth;
+
+        float maxX =
+            fishingBar.rect.xMax -
+            markerHalfWidth;
+
+        // 自动漂移
+        markerX +=
+            markerDirection *
+            markerDriftSpeed *
+            Time.deltaTime;
+
+        // 曲柄控制
+        markerX +=
+            crankDelta *
+            crankSensitivity;
+
+        // 边界反弹
+        if (markerX <= minX)
+        {
+            markerX = minX;
+
+            markerDirection = 1f;
+        }
+        else if (markerX >= maxX)
+        {
+            markerX = maxX;
+
+            markerDirection = -1f;
+        }
+
+        playerMarker.anchoredPosition =
+            new Vector2(
+                markerX,
+                playerMarker.anchoredPosition.y
+            );
+    }
+
+    // =====================================================
+    // 绿色区域自动移动
+    // =====================================================
+
+    void UpdateGreenZone()
+    {
+        float halfWidth =
+            greenZone.rect.width / 2f;
+
+        float padding = Mathf.Max(
+            0f,
+            greenZoneEdgePadding
+        );
+
+        float minX =
+            fishingBar.rect.xMin +
+            halfWidth +
+            padding;
+
+        float maxX =
+            fishingBar.rect.xMax -
+            halfWidth -
+            padding;
+
+        greenZoneX +=
+            greenZoneDirection *
+            greenZoneSpeed *
+            Time.deltaTime;
+
+        if (greenZoneX <= minX)
+        {
+            greenZoneX = minX;
+
+            greenZoneDirection = 1f;
+        }
+        else if (greenZoneX >= maxX)
+        {
+            greenZoneX = maxX;
+
+            greenZoneDirection = -1f;
+        }
+
+        greenZone.anchoredPosition =
+            new Vector2(
+                greenZoneX,
+                greenZone.anchoredPosition.y
+            );
+    }
+
+    // =====================================================
+    // 进度判定
+    // =====================================================
+
+    void UpdateProgress()
+    {
+        float markerHalfWidth =
+            playerMarker.rect.width / 2f;
+
+        float greenHalfWidth =
+            greenZone.rect.width / 2f;
+
+        float markerLeft =
+            markerX - markerHalfWidth;
+
+        float markerRight =
+            markerX + markerHalfWidth;
+
+        float greenLeft =
+            greenZoneX - greenHalfWidth;
+
+        float greenRight =
+            greenZoneX + greenHalfWidth;
+
+        // 两个区域是否重叠
+        bool isInside =
+            markerRight >= greenLeft &&
+            markerLeft <= greenRight;
+
+        if (isInside)
+        {
+            progress +=
+                progressIncreaseSpeed *
+                Time.deltaTime;
+        }
+        else
+        {
+            progress -=
+                progressDecreaseSpeed *
+                Time.deltaTime;
+        }
+
+        progress = Mathf.Clamp01(progress);
+
+        if (progressSlider != null)
+        {
+            progressSlider.value = progress;
+        }
+    }
+
+    // =====================================================
     // 开始小游戏
+    // =====================================================
+
     public void StartGame()
     {
         if (!canFish)
-        {
             return;
-        }
 
-        if (fishingUI == null)
+        if (fishingUI == null ||
+            fishingWheelUI == null ||
+            fishingBar == null ||
+            greenZone == null ||
+            playerMarker == null ||
+            wheelController == null ||
+            playerController == null)
         {
             Debug.LogError(
-                "FishingMinigame：没有设置 Fishing UI！"
+                "FishingMinigame：请检查 Inspector 中的所有必要引用！"
             );
+
             return;
         }
 
-        RandomizeGreenZonePosition();
+        // 随机绿色区域
+        RandomizeGreenZone();
 
-        fishingUI.SetActive(true);
+        // 重置活动条
+        markerX = 0f;
 
-        isPlaying = true;
+        markerDirection = 1f;
 
-        currentTime = gameTime;
-        playerY = 0f;
-
-        if (playerMarker != null)
-        {
-            playerMarker.anchoredPosition = new Vector2(
-                playerMarker.anchoredPosition.x,
-                playerY
+        playerMarker.anchoredPosition =
+            new Vector2(
+                markerX,
+                playerMarker.anchoredPosition.y
             );
+
+        // 重置进度
+        progress = 0f;
+
+        if (progressSlider != null)
+        {
+            progressSlider.value = 0f;
         }
+
+        // 重置倒计时
+        currentTime = gameTime;
 
         if (timerText != null)
         {
-            timerText.text = Mathf.Ceil(currentTime).ToString();
+            timerText.text =
+                Mathf.CeilToInt(currentTime).ToString();
         }
+
+        // 重置曲柄
+        wheelController.ResetCrank();
+
+        // 显示 UI
+        SetGameUI(true);
+
+        // 开始游戏
+        isPlaying = true;
+
+        // 暂停玩家操作并显示鼠标
+        playerController.SetFishingMinigameMode(true);
 
         Debug.Log("钓鱼小游戏开始！");
     }
 
+    // =====================================================
+    // 显示 / 隐藏 UI
+    // =====================================================
+
+    void SetGameUI(bool active)
+    {
+        if (fishingUI != null)
+        {
+            fishingUI.SetActive(active);
+        }
+
+        if (fishingWheelUI != null)
+        {
+            fishingWheelUI.SetActive(active);
+        }
+    }
+
+    // =====================================================
     // 按 E 取消小游戏
+    // =====================================================
+
     public void CancelGame()
     {
         isPlaying = false;
 
-        if (fishingUI != null)
+        SetGameUI(false);
+
+        if (wheelController != null)
         {
-            fishingUI.SetActive(false);
+            wheelController.StopDragging();
+        }
+
+        if (playerController != null)
+        {
+            playerController.SetFishingMinigameMode(false);
         }
 
         Debug.Log("钓鱼小游戏已取消。");
     }
 
-    // 小游戏正常结束
-    void EndGame()
+    // =====================================================
+    // 游戏结束
+    // =====================================================
+
+    void FinishGame(bool fishingSuccess)
     {
         isPlaying = false;
 
-        if (playerMarker == null || greenZone == null)
+        SetGameUI(false);
+
+        if (wheelController != null)
         {
-            Debug.LogError(
-                "FishingMinigame：请设置 Player Marker 和 Green Zone！"
-            );
-
-            if (fishingUI != null)
-            {
-                fishingUI.SetActive(false);
-            }
-
-            return;
+            wheelController.StopDragging();
         }
 
-        float playerPosition = playerMarker.anchoredPosition.y;
-        float greenPosition = greenZone.anchoredPosition.y;
-        float greenHeight = greenZone.rect.height;
+        if (playerController != null)
+        {
+            playerController.SetFishingMinigameMode(false);
+        }
 
-        bool fishingSuccess =
-            playerPosition >= greenPosition - greenHeight / 2f
-            &&
-            playerPosition <= greenPosition + greenHeight / 2f;
-
-        // 钓鱼成功：鱼漂和鱼一起飞回
+        // 成功
         if (fishingSuccess)
         {
             Debug.Log("钓鱼成功！");
@@ -237,7 +516,7 @@ public class FishingMinigame : MonoBehaviour
                 );
             }
         }
-        // 钓鱼失败：原有逻辑保持不变
+        // 失败
         else
         {
             Debug.Log("钓鱼失败！");
@@ -247,14 +526,12 @@ public class FishingMinigame : MonoBehaviour
                 fishingFloat.ContinueFishing();
             }
         }
-
-        if (fishingUI != null)
-        {
-            fishingUI.SetActive(false);
-        }
     }
 
-    // 保留原有方法，供其他系统需要时调用
+    // =====================================================
+    // 保留原有方法
+    // =====================================================
+
     public void GiveFishAfterSuccess()
     {
         Debug.Log("GiveFishAfterSuccess 已执行");

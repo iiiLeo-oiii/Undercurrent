@@ -1,0 +1,112 @@
+fileFormatVersion: 2
+guid: ba5350baab32c9e48a29a4dd6e730012
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\scene.bin
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\scene.bin
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\08___Default_baseColor.jpeg
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\08___Default_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\08___Default_metallicRoughness.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\08___Default_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\08___Default_normal.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\08___Default_normal.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\09___Default_baseColor.jpeg
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\09___Default_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\09___Default_metallicRoughness.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\09___Default_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\09___Default_normal.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\09___Default_normal.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\19___Default_baseColor.jpeg
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\19___Default_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\19___Default_metallicRoughness.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\19___Default_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\19___Default_normal.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\19___Default_normal.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\13___Default_baseColor.jpeg
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\13___Default_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\13___Default_metallicRoughness.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\13___Default_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\13___Default_normal.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\13___Default_normal.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\14___Default_baseColor.jpeg
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\14___Default_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\14___Default_metallicRoughness.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\14___Default_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\14___Default_normal.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\14___Default_normal.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\15___Default_baseColor.jpeg
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\15___Default_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\15___Default_metallicRoughness.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\15___Default_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\15___Default_normal.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\15___Default_normal.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\01___Default_baseColor.jpeg
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\01___Default_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\01___Default_metallicRoughness.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\01___Default_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\01___Default_normal.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\01___Default_normal.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\20___Default_baseColor.jpeg
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\20___Default_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\20___Default_metallicRoughness.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\20___Default_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\20___Default_normal.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\20___Default_normal.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\07___Default_baseColor.jpeg
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\07___Default_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\07___Default_metallicRoughness.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\07___Default_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Models\stylized_little_japanese_town_street 1\textures\07___Default_normal.png
+    assetPath: Assets\Models\stylized_little_japanese_town_street 1\textures\07___Default_normal.png
+  reportItems: []

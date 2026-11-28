@@ -57,6 +57,15 @@ public class PlayerController : MonoBehaviour
     private bool isCrouching;
     private bool isGrounded;
 
+    // =====================================================
+    // 钓鱼小游戏状态
+    // =====================================================
+
+    private bool fishingMinigameMode;
+
+    private CursorLockMode previousCursorLockState;
+    private bool previousCursorVisible;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -88,13 +97,23 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // =====================================================
-        // 对话锁定期间
-        // =====================================================
+        // 无论是否正在小游戏，都检测鱼漂距离
+        bool wasFishing =
+            FishingMinigame.IsPlaying;
 
+        CheckFishingFloatDistance();
+
+        // 如果刚刚因为距离太远而退出小游戏，
+        // 本帧不再读取玩家操作
+        if (wasFishing &&
+            !FishingMinigame.IsPlaying)
+        {
+            return;
+        }
+
+        // 对话锁定期间
         if (dialogueLocked)
         {
-            // 停止水平移动
             rb.velocity = new Vector3(
                 0f,
                 rb.velocity.y,
@@ -103,7 +122,6 @@ public class PlayerController : MonoBehaviour
 
             isSprinting = false;
 
-            // 隐藏体力条
             if (staminaUI != null)
                 staminaUI.SetActive(false);
 
@@ -113,16 +131,32 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // =====================================================
-        // 正常操作
-        // =====================================================
+        // 钓鱼小游戏期间
+        if (FishingMinigame.IsPlaying)
+        {
+            rb.velocity = new Vector3(
+                0f,
+                rb.velocity.y,
+                0f
+            );
 
+            isSprinting = false;
+
+            if (staminaUI != null)
+                staminaUI.SetActive(false);
+
+            if (staminaSlider != null)
+                staminaSlider.gameObject.SetActive(false);
+
+            return;
+        }
+
+        // 正常操作
         HandleMouseLook();
         HandleCrouch();
         HandleSprint();
         HandleStamina();
         HandleCamera();
-        CheckFishingFloatDistance();
 
         // 跳跃
         if (Input.GetKeyDown(KeyCode.Space) &&
@@ -136,7 +170,8 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (dialogueLocked)
+        if (dialogueLocked ||
+            FishingMinigame.IsPlaying)
         {
             rb.velocity = new Vector3(
                 0f,
@@ -150,9 +185,54 @@ public class PlayerController : MonoBehaviour
         HandleMovement();
     }
 
-    // =========================================================
+    // =====================================================
+    // 小游戏控制玩家状态
+    // =====================================================
+
+    public void SetFishingMinigameMode(bool active)
+    {
+        if (fishingMinigameMode == active)
+            return;
+
+        fishingMinigameMode = active;
+
+        if (active)
+        {
+            // 保存进入小游戏前的鼠标状态
+            previousCursorLockState =
+                Cursor.lockState;
+
+            previousCursorVisible =
+                Cursor.visible;
+
+            // 解锁鼠标
+            Cursor.lockState =
+                CursorLockMode.None;
+
+            Cursor.visible = true;
+
+            isSprinting = false;
+
+            if (staminaUI != null)
+                staminaUI.SetActive(false);
+
+            if (staminaSlider != null)
+                staminaSlider.gameObject.SetActive(false);
+        }
+        else
+        {
+            // 恢复原来的鼠标状态
+            Cursor.lockState =
+                previousCursorLockState;
+
+            Cursor.visible =
+                previousCursorVisible;
+        }
+    }
+
+    // =====================================================
     // 移动
-    // =========================================================
+    // =====================================================
 
     void HandleMovement()
     {
@@ -175,7 +255,6 @@ public class PlayerController : MonoBehaviour
         Vector3 desiredVelocity =
             move * speed;
 
-        // 防止撞墙后黏住
         if (desiredVelocity.sqrMagnitude > 0.001f)
         {
             Vector3 direction =
@@ -209,9 +288,9 @@ public class PlayerController : MonoBehaviour
         );
     }
 
-    // =========================================================
+    // =====================================================
     // 地面检测
-    // =========================================================
+    // =====================================================
 
     private void OnCollisionStay(Collision collision)
     {
@@ -236,9 +315,9 @@ public class PlayerController : MonoBehaviour
         isGrounded = false;
     }
 
-    // =========================================================
+    // =====================================================
     // 跳跃
-    // =========================================================
+    // =====================================================
 
     void Jump()
     {
@@ -257,9 +336,9 @@ public class PlayerController : MonoBehaviour
         );
     }
 
-    // =========================================================
+    // =====================================================
     // Capsule
-    // =========================================================
+    // =====================================================
 
     Vector3 GetCapsuleBottom()
     {
@@ -297,9 +376,9 @@ public class PlayerController : MonoBehaviour
                transform.up * halfHeight;
     }
 
-    // =========================================================
+    // =====================================================
     // 鼠标视角
-    // =========================================================
+    // =====================================================
 
     void HandleMouseLook()
     {
@@ -335,9 +414,9 @@ public class PlayerController : MonoBehaviour
         );
     }
 
-    // =========================================================
+    // =====================================================
     // 下蹲
-    // =========================================================
+    // =====================================================
 
     void HandleCrouch()
     {
@@ -379,9 +458,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // =========================================================
+    // =====================================================
     // 疾跑
-    // =========================================================
+    // =====================================================
 
     void HandleSprint()
     {
@@ -409,9 +488,9 @@ public class PlayerController : MonoBehaviour
             isSprinting = false;
     }
 
-    // =========================================================
+    // =====================================================
     // 体力
-    // =========================================================
+    // =====================================================
 
     void HandleStamina()
     {
@@ -462,9 +541,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // =========================================================
+    // =====================================================
     // 摄像机
-    // =========================================================
+    // =====================================================
 
     void HandleCamera()
     {
@@ -491,9 +570,9 @@ public class PlayerController : MonoBehaviour
             );
     }
 
-    // =========================================================
+    // =====================================================
     // 钓鱼距离
-    // =========================================================
+    // =====================================================
 
     void CheckFishingFloatDistance()
     {
