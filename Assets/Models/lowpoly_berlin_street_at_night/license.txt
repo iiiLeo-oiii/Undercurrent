@@ -1,0 +1,11 @@
+Model Information:
+* title:	Lowpoly Berlin street at night
+* source:	https://sketchfab.com/3d-models/lowpoly-berlin-street-at-night-a5334d969ce64891ba8b19c66f846428
+* author:	n-malmberg (https://sketchfab.com/n-malmberg)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Lowpoly Berlin street at night" (https://sketchfab.com/3d-models/lowpoly-berlin-street-at-night-a5334d969ce64891ba8b19c66f846428) by n-malmberg (https://sketchfab.com/n-malmberg) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

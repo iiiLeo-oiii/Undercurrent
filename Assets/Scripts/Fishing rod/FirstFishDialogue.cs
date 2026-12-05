@@ -1,16 +1,13 @@
+
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 public class FirstFishDialogue : MonoBehaviour
 {
-    [Header("对话文本：拖入你创建的 Text3")]
-    public TMP_Text text3;
+    [Header("共享对白 UI")]
+    public DialogueUIManager dialogueUI;
 
-    [Header("对话面板（可选）")]
-    public GameObject dialoguePanel;
-
-    [Header("玩家移动脚本（可选）")]
+    [Header("玩家移动脚本")]
     public PlayerController playerController;
 
     [Header("第一次钓鱼的对话内容")]
@@ -46,20 +43,10 @@ public class FirstFishDialogue : MonoBehaviour
             );
         }
 
-        // 游戏开始时隐藏对话
-        if (dialoguePanel != null)
-        {
-            dialoguePanel.SetActive(false);
-        }
-        else if (text3 != null)
-        {
-            text3.gameObject.SetActive(false);
-        }
-
-        if (text3 == null)
+        if (dialogueUI == null)
         {
             Debug.LogError(
-                "FirstFishDialogue：请在 Inspector 中设置 Text3！"
+                "FirstFishDialogue：请在 Inspector 中设置 Dialogue UI！"
             );
         }
 
@@ -91,12 +78,22 @@ public class FirstFishDialogue : MonoBehaviour
 
     void StartDialogue()
     {
-        if (text3 == null || dialogueList == null ||
+        if (dialogueUI == null ||
+            dialogueList == null ||
             dialogueList.Count == 0)
         {
             Debug.LogWarning(
-                "FirstFishDialogue：对话文本为空或没有设置 Text3。"
+                "FirstFishDialogue：Dialogue UI 未设置或对话内容为空。"
             );
+
+            dialogueFinished = true;
+            return;
+        }
+
+        // 申请共享 UI 使用权
+        if (!dialogueUI.TryAcquire(this))
+        {
+            Debug.Log("第一次钓鱼对话取消：共享 UI 正被占用。");
 
             dialogueFinished = true;
             return;
@@ -105,15 +102,11 @@ public class FirstFishDialogue : MonoBehaviour
         dialogueStarted = true;
         dialogueIndex = 0;
 
-        // 显示对话
-        if (dialoguePanel != null)
-        {
-            dialoguePanel.SetActive(true);
-        }
-        else
-        {
-            text3.gameObject.SetActive(true);
-        }
+        // 显示第一句
+        dialogueUI.ShowDialogue(
+            this,
+            dialogueList[dialogueIndex]
+        );
 
         // 暂停玩家移动
         if (playerController != null)
@@ -121,8 +114,6 @@ public class FirstFishDialogue : MonoBehaviour
             originalMovementEnabled = playerController.enabled;
             playerController.enabled = false;
         }
-
-        text3.text = dialogueList[dialogueIndex];
 
         Debug.Log("第一次钓鱼对话开始！");
     }
@@ -138,7 +129,10 @@ public class FirstFishDialogue : MonoBehaviour
             return;
         }
 
-        text3.text = dialogueList[dialogueIndex];
+        dialogueUI.UpdateDialogue(
+            this,
+            dialogueList[dialogueIndex]
+        );
     }
 
     void EndDialogue()
@@ -146,15 +140,8 @@ public class FirstFishDialogue : MonoBehaviour
         dialogueStarted = false;
         dialogueFinished = true;
 
-        // 隐藏对话
-        if (dialoguePanel != null)
-        {
-            dialoguePanel.SetActive(false);
-        }
-        else if (text3 != null)
-        {
-            text3.gameObject.SetActive(false);
-        }
+        // 释放共享 UI
+        dialogueUI.Release(this);
 
         // 恢复玩家移动
         if (playerController != null)

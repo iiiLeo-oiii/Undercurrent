@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
@@ -38,20 +39,24 @@ public class FoodStoryManager : MonoBehaviour
 
         if (dialogueCanvas == null || dialogueText == null)
         {
-            Debug.LogError("FoodStoryManager：Dialogue Canvas 或 Dialogue Text 没有设置！");
+            Debug.LogError(
+                "FoodStoryManager：Dialogue Canvas 或 Dialogue Text 没有设置！"
+            );
+            return;
+        }
+
+        if (dialogueLines == null || dialogueLines.Length == 0)
+        {
+            Debug.LogError("FoodStoryManager：对话列表为空！");
             return;
         }
 
         isPlaying = true;
         currentLineIndex = 0;
 
+        // 激活 Canvas 和文字
         dialogueCanvas.SetActive(true);
-
-        if (dialogueLines == null || dialogueLines.Length == 0)
-        {
-            EndStory();
-            return;
-        }
+        dialogueText.gameObject.SetActive(true);
 
         dialogueText.text = dialogueLines[currentLineIndex];
     }
@@ -74,6 +79,11 @@ public class FoodStoryManager : MonoBehaviour
     private void EndStory()
     {
         isPlaying = false;
+
+        if (dialogueText != null)
+        {
+            dialogueText.gameObject.SetActive(false);
+        }
 
         if (dialogueCanvas != null)
         {

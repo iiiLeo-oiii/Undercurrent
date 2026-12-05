@@ -1,0 +1,328 @@
+fileFormatVersion: 2
+guid: a24a3835d8346624dbcf6eb94353f64a
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\old_street\scene.bin
+    assetPath: Assets\old_street\scene.bin
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_0_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_0_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_1_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_1_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_2_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_2_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_3_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_3_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_4_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_4_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_5_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_5_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_6_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_6_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_7_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_7_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_8_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_8_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_9_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_9_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_10_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_10_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_11_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_11_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_12_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_12_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_13_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_13_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_14_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_14_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_15_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_15_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_16_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_16_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_17_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_17_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_18_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_18_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_19_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_19_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_20_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_20_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_21_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_21_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_22_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_22_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_23_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_23_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_24_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_24_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_25_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_25_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_26_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_26_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_27_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_27_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_28_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_28_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_29_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_29_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_30_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_30_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_31_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_31_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_32_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_32_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_33_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_33_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_34_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_34_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_35_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_35_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_36_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_36_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_37_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_37_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_38_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_38_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_39_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_39_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_40_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_40_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_41_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_41_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_42_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_42_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_43_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_43_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_44_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_44_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_45_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_45_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_46_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_46_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_47_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_47_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_48_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_48_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_49_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_49_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_50_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_50_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_51_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_51_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_52_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_52_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_53_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_53_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_54_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_54_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_55_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_55_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_56_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_56_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_57_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_57_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_58_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_58_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_59_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_59_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_60_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_60_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_61_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_61_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_62_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_62_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_63_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_63_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_64_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_64_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_65_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_65_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_66_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_66_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_67_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_67_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_68_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_68_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_69_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_69_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_70_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_70_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_71_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_71_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_72_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_72_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_73_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_73_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_74_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_74_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_75_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_75_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_76_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_76_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_77_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_77_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_78_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_78_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_79_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_79_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_80_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_80_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_81_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_81_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_82_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_82_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_83_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_83_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_84_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_84_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_85_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_85_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_86_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_86_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_87_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_87_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_88_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_88_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_89_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_89_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_90_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_90_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_91_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_91_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_92_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_92_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_93_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_93_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_94_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_94_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_95_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_95_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_96_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_96_baseColor.png
+  - type: 1
+    originalUri: Assets\old_street\textures\TextureMaterial_102_97_baseColor.png
+    assetPath: Assets\old_street\textures\TextureMaterial_102_97_baseColor.png
+  reportItems: []

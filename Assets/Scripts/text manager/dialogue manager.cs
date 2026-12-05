@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,14 +7,11 @@ using TMPro;
 
 public class DialogueManager : MonoBehaviour
 {
-    [Header("第一段 Text")]
-    public TMP_Text dialogueText;
+    [Header("共享对白 UI")]
+    public DialogueUIManager dialogueUI;
 
     [Header("原始黑幕")]
     public GameObject black;
-
-    [Header("第二段 Text")]
-    public TMP_Text text2;
 
     [Header("玩家")]
     public PlayerController playerController;
@@ -68,7 +66,6 @@ public class DialogueManager : MonoBehaviour
     private bool firstDialogueFinishing = false;
 
     private CanvasGroup blackGroup;
-    private CanvasGroup text2Group;
 
     private Transform cameraTransform;
 
@@ -86,6 +83,21 @@ public class DialogueManager : MonoBehaviour
 
     void Start()
     {
+        // 申请共享对白 UI
+        if (dialogueUI == null)
+        {
+            Debug.LogError("DialogueManager：没有设置 DialogueUIManager。");
+            enabled = false;
+            return;
+        }
+
+        if (!dialogueUI.TryAcquire(this))
+        {
+            Debug.Log("DialogueManager：对白 UI 已被占用，本次剧情取消。");
+            enabled = false;
+            return;
+        }
+
         if (black != null)
         {
             blackGroup = black.GetComponent<CanvasGroup>();
@@ -96,11 +108,6 @@ public class DialogueManager : MonoBehaviour
                     "DialogueManager：原始黑幕缺少 CanvasGroup 组件。"
                 );
             }
-        }
-
-        if (text2 != null)
-        {
-            text2Group = text2.GetComponent<CanvasGroup>();
         }
 
         if (playerController != null)
@@ -141,31 +148,12 @@ public class DialogueManager : MonoBehaviour
             }
         }
 
-        if (dialogueText != null)
-        {
-            dialogueText.gameObject.SetActive(true);
-        }
-
-        if (text2 != null)
-        {
-            text2.gameObject.SetActive(false);
-
-            if (text2Group != null)
-            {
-                text2Group.alpha = 0f;
-            }
-        }
-
         InitializeEyelids();
 
         if (dialogueList.Count > 0)
         {
             currentIndex = 0;
-
-            if (dialogueText != null)
-            {
-                dialogueText.text = dialogueList[0];
-            }
+            dialogueUI.ShowDialogue(this, dialogueList[0]);
         }
         else
         {
@@ -313,8 +301,6 @@ public class DialogueManager : MonoBehaviour
         topEyelid.gameObject.SetActive(true);
         bottomEyelid.gameObject.SetActive(true);
 
-        // 关键修复：
-        // 初始化时直接处于半睁状态，而不是屏幕外。
         SetPartialOpenPosition();
 
         Debug.Log(
@@ -493,10 +479,10 @@ public class DialogueManager : MonoBehaviour
 
         if (currentIndex < dialogueList.Count)
         {
-            if (dialogueText != null)
-            {
-                dialogueText.text = dialogueList[currentIndex];
-            }
+            dialogueUI.UpdateDialogue(
+                this,
+                dialogueList[currentIndex]
+            );
         }
         else
         {
@@ -516,10 +502,7 @@ public class DialogueManager : MonoBehaviour
         firstDialogueActive = false;
         firstDialogueFinishing = true;
 
-        if (dialogueText != null)
-        {
-            dialogueText.gameObject.SetActive(false);
-        }
+        dialogueUI.HideDialogue(this);
 
         // 原始黑幕淡出
         if (blackGroup != null)
@@ -573,7 +556,7 @@ public class DialogueManager : MonoBehaviour
     }
 
     // =========================================================
-    // 眨眼动画：只眨两次
+    // 眨眼动画
     // =========================================================
 
     IEnumerator PlayEyelidSequence()
@@ -595,12 +578,10 @@ public class DialogueManager : MonoBehaviour
         float closedTopY = quarterHeight;
         float closedBottomY = -quarterHeight;
 
-        // 不播放入场动画，直接显示半睁状态
         SetEyelidPositions(partialTopY, partialBottomY);
 
         for (int i = 0; i < 2; i++)
         {
-            // 闭眼
             yield return StartCoroutine(
                 MoveEyelidsTo(
                     closedTopY,
@@ -611,7 +592,6 @@ public class DialogueManager : MonoBehaviour
 
             yield return new WaitForSeconds(closedHoldDuration);
 
-            // 睁回半睁状态
             yield return StartCoroutine(
                 MoveEyelidsTo(
                     partialTopY,
@@ -626,7 +606,6 @@ public class DialogueManager : MonoBehaviour
             }
         }
 
-        // 最终完全睁眼：上下眼皮彻底离开画面
         float offscreenY = canvasHeight * 0.75f + 10f;
 
         yield return StartCoroutine(
@@ -641,7 +620,7 @@ public class DialogueManager : MonoBehaviour
     }
 
     // =========================================================
-    // 起身动画：保留原有动作
+    // 起身动画
     // =========================================================
 
     IEnumerator PlayStandUpAnimation()
@@ -769,16 +748,7 @@ public class DialogueManager : MonoBehaviour
 
         currentIndex2 = 0;
 
-        if (text2 != null)
-        {
-            text2.text = dialogueList2[0];
-            text2.gameObject.SetActive(true);
-        }
-
-        if (text2Group != null)
-        {
-            text2Group.alpha = 1f;
-        }
+        dialogueUI.ShowDialogue(this, dialogueList2[0]);
 
         secondDialogueActive = true;
     }
@@ -789,10 +759,10 @@ public class DialogueManager : MonoBehaviour
 
         if (currentIndex2 < dialogueList2.Count)
         {
-            if (text2 != null)
-            {
-                text2.text = dialogueList2[currentIndex2];
-            }
+            dialogueUI.UpdateDialogue(
+                this,
+                dialogueList2[currentIndex2]
+            );
         }
         else
         {
@@ -807,28 +777,23 @@ public class DialogueManager : MonoBehaviour
     {
         float timer = 0f;
 
-        if (text2Group != null)
+        while (timer < fadeDuration)
         {
-            while (timer < fadeDuration)
-            {
-                timer += Time.deltaTime;
+            timer += Time.deltaTime;
 
-                text2Group.alpha = Mathf.Lerp(
+            dialogueUI.SetTextAlpha(
+                this,
+                Mathf.Lerp(
                     1f,
                     0f,
                     Mathf.Clamp01(timer / fadeDuration)
-                );
+                )
+            );
 
-                yield return null;
-            }
-
-            text2Group.alpha = 0f;
+            yield return null;
         }
 
-        if (text2 != null)
-        {
-            text2.gameObject.SetActive(false);
-        }
+        dialogueUI.Release(this);
 
         if (playerController != null)
         {
@@ -841,6 +806,8 @@ public class DialogueManager : MonoBehaviour
         firstDialogueActive = false;
         secondDialogueActive = false;
         dialogueFinished = true;
+
+        dialogueUI.Release(this);
 
         if (playerController != null)
         {

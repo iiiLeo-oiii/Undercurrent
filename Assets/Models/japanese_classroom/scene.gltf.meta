@@ -1,0 +1,85 @@
+fileFormatVersion: 2
+guid: e6263fd83dca1174b82790b7c98900a7
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\japanese_classroom\scene.bin
+    assetPath: Assets\japanese_classroom\scene.bin
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS1_baseColor.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS1_baseColor.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS1_metallicRoughness.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS1_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS9_baseColor.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS9_baseColor.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS9_metallicRoughness.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS9_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS2_baseColor.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS2_baseColor.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS2_metallicRoughness.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS2_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS10_baseColor.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS10_baseColor.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS10_metallicRoughness.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS10_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS6_baseColor.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS6_baseColor.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS6_metallicRoughness.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS6_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS7_baseColor.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS7_baseColor.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS7_metallicRoughness.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS7_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS11_baseColor.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS11_baseColor.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS11_metallicRoughness.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS11_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS4_baseColor.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS4_baseColor.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS4_metallicRoughness.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS4_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS5_baseColor.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS5_baseColor.png
+  - type: 1
+    originalUri: Assets\japanese_classroom\textures\StingrayPBS5_metallicRoughness.png
+    assetPath: Assets\japanese_classroom\textures\StingrayPBS5_metallicRoughness.png
+  reportItems: []
